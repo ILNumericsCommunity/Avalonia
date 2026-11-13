@@ -10,7 +10,7 @@ Note: This package currently uses a software renderer on all platforms. It gener
 
 - .NET: targets `.NET 10`.
 - ILNumerics: `ILNumerics 7.4+`
-- Avalonia: targets `Avalonia 12.1.3`.
+- Avalonia: targets `Avalonia 12.1.6`.
 
 > Note: Desktop platforms (Windows, Linux, macOS) are working well. There are currently some outstanding issues on mobile platforms; please refer to the issue tracker for details and status updates.
 
