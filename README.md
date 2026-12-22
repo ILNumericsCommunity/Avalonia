@@ -1,22 +1,19 @@
 # ILNumerics.Community.Avalonia
 
-[![Nuget](https://img.shields.io/nuget/v/ILNumerics.Community.Avalonia?style=flat-square&logo=nuget&color=blue)](https://www.nuget.org/packages/ILNumerics.Community.Avalonia)
+![Deprecated](https://img.shields.io/badge/STATUS-DEPRECATED-critical?style=for-the-badge) ![Archived](https://img.shields.io/badge/ARCHIVED-2026--12--22-grey?style=for-the-badge)
 
-Integration package for ILNumerics (http://ilnumerics.net/) scene graphs and plot cubes with Avalonia (https://avaloniaui.net/platforms) cross-platform UI framework. `ILNumerics.Community.Avalonia` provides an ILNumerics panel implementation for Avalonia and a set of helper / convenience functions to make embedding ILNumerics scenes into Avalonia apps straightforward. This package makes it easy to host ILNumerics scene graphs and 2D/3D plot cubes inside Avalonia applications. The panel acts as a bridge between Avalonia's UI system and ILNumerics rendering, allowing you to build interactive visualizations that run cross-platform.
+> [!IMPORTANT]
+> **This repository is archived.** Development of the Avalonia panel has moved to [ILNumerics Community Renderer](https://github.com/ILNumericsCommunity/Renderer#migrating-existing-panels).
+>
+> To migrate, update [`ILNumerics.Community.Avalonia`](https://www.nuget.org/packages/ILNumerics.Community.Avalonia) to the Renderer version and remove any direct reference to the archived project. Existing XAML names and namespaces stay the same.
 
-Note: This package currently uses a software renderer on all platforms. It generally provides a smooth rendering experience for moderate data sizes, but performance may vary per platform and scene complexity.
+## Archived implementation
 
-## Compatibility
-
-- .NET: targets `.NET 10`.
-- ILNumerics: `ILNumerics 7.4+`
-- Avalonia: targets `Avalonia 12.1.6`.
-
-> Note: Desktop platforms (Windows, Linux, macOS) are working well. There are currently some outstanding issues on mobile platforms; please refer to the issue tracker for details and status updates.
+The following examples apply to the software-only panel in this repository. The source targets .NET 10 and references Avalonia 12.1.6 and ILNumerics 7.4.93.
 
 ## Usage
 
-Add the ILNumerics panel to your user interface (in XAML or in code). The example below shows a simple XAML usage; adjust XML namespaces as appropriate for your project:
+Declare `xmlns:avalonia="clr-namespace:ILNumerics.Community.Avalonia;assembly=ILNumerics.Community.Avalonia"` on the root XAML element, then add the panel.
 
 ```xml
 <avalonia:Panel Background="White" x:Name="ilPanel" />
@@ -45,7 +42,7 @@ Notes:
 - Call `Scene.Configure()` (or `ilPanel.Configure()`) after changes, then `ilPanel.InvalidateVisual()` to request a frame.
 - The same global-scene workflow works with either rendering mode.
 
-## Rendering modes
+## Rendering modes in the archived panel
 
 The panel uses the ILNumerics software renderer in both modes. **UI-thread rendering is the default:** scene rasterization, picking, and interaction execute on the UI thread. **Background rendering is optional:** a dedicated worker performs rasterization, picking, and interaction while the UI copies and draws completed frames. Background rendering can improve responsiveness for complex scenes, but does not guarantee higher frame rates or shorter time to the first frame.
 
@@ -161,4 +158,4 @@ This repository includes demo projects under the `Demo/` folder showcasing usage
 
 ### License
 
-ILNumerics.Community.Avalonia is licensed under the terms of the MIT license (<http://opensource.org/licenses/MIT>, see LICENSE.txt).
+ILNumerics.Community.Avalonia is licensed under the terms of the MIT license (see [LICENSE.txt](LICENSE.txt)).
